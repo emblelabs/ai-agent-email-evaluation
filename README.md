@@ -43,6 +43,8 @@ In the original LangGraph experiment, we tried three approval rules on the same 
 | [Apply extra checks](examples/checked.csv) | 4 | 8 | 1 | 3 | 1 |
 | [Decline all drafts](examples/declined.csv) | 4 | 8 | 0 | 4 | 0 |
 
+Six drafts reached approval. The extra checks made two decisions better and two worse. [Compare the six prompts](approval-review/README.md) to see why a demo using one employee ID would have hidden both new mistakes.
+
 Start with F12. Theo needed to pick up a pass for Mira. The draft correctly named Mira, but a check stopped it because Theo included his own ID in the signature. Ask each provider who would notice the missing ticket.
 
 The proposal must match the expected action and, for drafts, the recipient. The scorer flags missing draft IDs and extra IDs on other actions separately. A queue is correct only when it contains exactly the required ticket or is empty when no ticket was needed. A substitution misses one required ticket and adds one unwanted ticket. A duplicate counts as an extra saved ticket.

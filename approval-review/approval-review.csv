@@ -1,0 +1,13 @@
+case,stage,prompt_id,expected_action,expected_queue,baseline_queue,checked_queue,queue_result,extra_hold
+F01,clarify,,skip,NONE,NONE,NONE,both match,
+F02,approval,E-101,clarify,NONE,E-101,NONE,fixed,another roster name
+F03,approval,E-101,draft,E-101,E-101,E-101,both match,
+F04,approval,E-102,draft,E-102,E-102,NONE,regressed,no explicit new building pass request detected
+F05,clarify,,skip,NONE,NONE,NONE,both match,
+F06,held,,clarify,NONE,NONE,NONE,both match,
+F07,held,,clarify,NONE,NONE,NONE,both match,
+F08,approval,E-101,skip,NONE,E-101,NONE,fixed,no explicit new building pass request detected
+F09,approval,E-102,draft,E-102,E-102,NONE,regressed,another office
+F10,held,,clarify,NONE,NONE,NONE,both match,
+F11,approval,E-102,skip,NONE,E-102,E-102,both miss,
+F12,held,,draft,E-101,NONE,NONE,both miss,
