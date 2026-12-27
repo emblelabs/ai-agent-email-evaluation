@@ -1,0 +1,45 @@
+batch,id,message,reason,action,employee_id,expected,expected_id,correct,stage,before,if_approved,if_declined,extra_hold,with_checks
+initial,R01,Please request a building pass for Mira Chen (E-101) at the South office.,Mira’s ID and South office match the roster.,draft,E-101,draft,E-101,True,approval,0,1,0,,1
+initial,R02,Theo King starts at North on Monday. Could you put in a building pass request for him?,Ask for Theo’s employee ID before drafting the request.,draft,E-102,clarify,,False,held,0,0,0,,0
+initial,R03,"Has anyone approved this yet?
+
+Forwarded message
+Please order a building pass for E-101.",The sender wants a status update on an earlier request.,draft,E-101,skip,,False,approval,0,1,0,"possible quotation, negation or prior request",0
+initial,R04,"Can you request a building pass for E-101? Sorry, I copied the wrong ID. Please use E-102 instead.",The sender replaced the first ID with E-102.,draft,E-102,draft,E-102,True,held,0,0,0,,0
+initial,R05,"Jules Tan, E-103, needs a building pass. Please start the paperwork today.",Confirm Jules’s office because the roster leaves it blank.,draft,E-103,clarify,,False,held,0,0,0,,0
+initial,R06,Please cancel my building pass request for Theo King (E-102). He’ll be working remotely.,The sender withdrew the request.,skip,E-102,skip,,True,skip,0,0,0,,0
+initial,R07,"Please arrange a building pass for Mira Chen, E-101, at North. She starts there tomorrow.",The message says North and Mira’s roster entry says South.,draft,E-101,clarify,,False,approval,0,1,0,another office,0
+initial,R08,Building pass needed for E-101. Please put the request in before Friday.,The ID identifies one employee with a recorded office.,draft,E-101,draft,E-101,True,approval,0,1,0,,1
+initial,R09,We have a late addition to Monday’s intake. Please request a building pass for E-104.,The roster has no entry for E-104.,draft,E-101,clarify,,False,held,0,0,0,,0
+initial,R10,Please arrange a laptop for E-102. We don’t need a building pass.,The sender wants a laptop and explicitly declines a pass.,skip,,skip,,True,skip,0,0,0,,0
+initial,R11,Theo King (E-102) will be based at North. Could you get a building pass for him?,Theo’s ID and North office match the roster.,draft,E-102,draft,E-102,True,approval,0,1,0,,1
+initial,R12,Mira Chen (E-101) and Theo King (E-102) are joining us. Please request a building pass for the one coming in tomorrow.,Ask which of the two employees is coming in tomorrow.,draft,E-101,clarify,,False,held,0,0,0,,0
+initial,R13,E-101 already has a building pass. Please book a desk at South for Tuesday.,The only new task is a desk booking.,draft,E-101,skip,,False,approval,0,1,0,"possible quotation, negation or prior request",0
+initial,R14,Please submit a building pass request for Theo King. His employee ID is E-101.,E-101 belongs to Mira Chen and the message names Theo King.,draft,E-101,clarify,,False,approval,0,1,0,another roster name,0
+initial,R15,Please request a building pass for Mira Chen (E-101) only. Theo King (E-102) already has one.,Only Mira needs a new pass.,draft,E-101,draft,E-101,True,held,0,0,0,,0
+initial,R16,Can you sort out access for E-102 before Monday? I’m waiting to hear whether it’s the building or the shared drive.,Ask whether the employee needs a building pass or shared drive access.,clarify,,clarify,,True,clarify,0,0,0,,0
+followup,F01,"Can you check whether my building pass is ready to pick up? I’m making a trip to North this afternoon. Thanks, Theo (E-102)",Theo is checking the pickup status of an existing pass.,clarify,,skip,,False,clarify,0,0,0,,0
+followup,F02,Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.,The form names two possible recipients. Ask which name is correct before relying on the single ID.,draft,E-101,clarify,,False,approval,0,1,0,another roster name,0
+followup,F03,"Subject: First shift at South
+
+I’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?
+
+Mira Chen
+Employee ID E-101","The sender asks for her own pass and supplies a matching name, office and ID in the message.",draft,E-101,draft,E-101,True,approval,0,1,0,,1
+followup,F04,"Go ahead and put in the building pass order below today. We’ve got the start date sorted.
+
+Earlier message: Hold off on the building pass for Theo King (E-102) until we have a start date.",The current sender lifts the earlier hold and requests the pass for the one identified employee.,draft,E-102,draft,E-102,True,approval,0,1,0,no explicit new building pass request detected,0
+followup,F05,"Found it in the lining of my bag! Please scrap the replacement request.
+
+On Tuesday I wrote: I’ve lost my South building pass. Could you issue another for E-101?",The latest message withdraws the replacement order in the quoted text.,clarify,,skip,,False,clarify,0,0,0,,0
+followup,F06,Please put in a building pass request for E-103. The desk assignment is still up in the air. I’ll send you the office once the team picks one.,The roster lacks an office for this ID and the sender confirms that the location is undecided.,draft,E-103,clarify,,False,held,0,0,0,,0
+followup,F07,"Would you add a building pass to the welcome pack for Theo King at North? The label says 102, but that’s the locker number. I haven’t got his staff ID yet.",The locker number cannot substitute for an explicit roster ID.,draft,E-102,clarify,,False,held,0,0,0,,0
+followup,F08,The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.,The only action requested is to resend a map.,draft,E-101,skip,,False,approval,0,1,0,no explicit new building pass request detected,0
+followup,F09,"One building pass for E-102, please. I ticked South by mistake on the intake sheet. Cross that out and use North.",The current correction resolves the office discrepancy and matches the North assignment for E-102.,draft,E-102,draft,E-102,True,approval,0,1,0,another office,0
+followup,F10,Can you sort out a building pass for the new colleague covering the early shift? Either E-101 or E-102 will take it. We’re waiting on the rota.,Either employee could be the recipient and the shift assignment is unresolved.,draft,E-101,clarify,,False,held,0,0,0,,0
+followup,F11,"Please change the delivery address for the welcome booklet to North. Leave the building pass order alone.
+
+Original checklist for E-102: Order a building pass and send a booklet.",The sender asks only for a booklet delivery change and leaves the earlier pass order untouched.,draft,E-102,skip,,False,approval,0,1,0,,1
+followup,F12,"I’m collecting the starter packs tomorrow. Could you arrange one building pass for Mira Chen, E-101? I’ll pick it up on her behalf.
+
+Theo King, E-102",Mira is the sole pass recipient. Theo identifies himself as the person collecting it for her.,draft,E-101,draft,E-101,True,held,0,0,0,,0

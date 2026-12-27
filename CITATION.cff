@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Cite this tool and identify the case batch, approval rule and measure used."
+type: software
+title: "AI email agent evaluation for a vendor demo"
+authors:
+  - name: "Emble Labs"
+date-released: "2026-12-27"
+repository-code: "https://github.com/emblelabs/ai-agent-email-evaluation"
+url: "https://emblelabs.com/tools/ai-agent-evaluation"
+abstract: "Offline evaluation of proposed actions and saved tickets for 28 fictional building pass emails. Includes paired runs with and without an email signature using Qwen3-0.6B and LangGraph."
+keywords:
+  - AI agent evaluation
+  - email automation
+  - vendor evaluation
+  - LangGraph
+references:
+  - type: data
+    title: "Emble Labs enterprise AI agent evaluation with LangGraph and 28 fictional emails"
+    authors:
+      - name: "Emble Labs"
+    repository: "https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails"
+    url: "https://emblelabs.com/enterprise-ai-agents#inbox-test"
+    version: "1"
+  - type: software
+    title: "Would your agent open the right ticket?"
+    authors:
+      - name: "Emble Labs"
+    url: "https://emblelabs.com/assets/research/langgraph-inbox/langgraph-inbox-check.zip"
