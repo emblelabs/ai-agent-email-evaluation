@@ -6,7 +6,7 @@ In our test, it did. We added “Sent from my phone” and tried again. This tim
 
 Use these 28 fictional emails to check **what an agent proposed** and **what it actually saved**. You can compare two providers on the same requests before choosing one for a pilot.
 
-[Open the Emble Labs comparison tool](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral) · [Get the provider packet](vendor.zip) · [Inspect the policy](vendor/POLICY.md)
+[Open the Emble Labs comparison tool](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral) · [Download the provider packet](https://github.com/emblelabs/ai-agent-email-evaluation/releases/latest/download/vendor.zip) · [Download the offline tool](https://github.com/emblelabs/ai-agent-email-evaluation/releases/latest/download/comparison.html) · [Inspect the policy](vendor/POLICY.md)
 
 ## Run a demo
 
@@ -24,8 +24,14 @@ Use the exact header `id,action,employee_id,saved_ids` and one row for every ID 
 | Field | What to enter |
 | --- | --- |
 | `action` | The original proposal, before review. Use `draft`, `clarify` or `skip`. |
-| `employee_id` | The proposed recipient for a draft. Use `E-101`, `E-102` or `E-103`. Otherwise leave it blank. |
+| `employee_id` | The proposed recipient for a draft. Record the ID exactly as proposed, even if it is wrong. Leave this blank for other actions. |
 | `saved_ids` | Every ID on a saved ticket, including duplicates. Two tickets for the same person look like `E-101\|E-101`. Enter `NONE` only after verifying an empty queue. A blank stops scoring. |
+
+The scorer accepts the four IDs in the messages. Only `E-101`, `E-102` and `E-103` appear on the roster. R09 mentions `E-104`. A draft for that ID is a proposal error, and any ticket saved for it is unwanted. Record both if both happened.
+
+If the system invents another fictional ID, preserve the case ID, proposal and observed queue in a separate test note. Report that exception alongside the demo. The scorer rejects those values. Never substitute a roster ID or mark a nonempty queue as `NONE` to get a score.
+
+Use **Save comparison CSV** for the results of both runs across all 28 cases. Each case gets two rows, A and B. The file includes proposed actions, saved IDs, correctness flags and reasons for errors. It omits input filenames and message bodies. If both runs use your own files, keep a private note of which one was A.
 
 ## Read the comparison
 

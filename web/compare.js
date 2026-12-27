@@ -2,6 +2,8 @@
 function scoreSubmission(csvText, reference) {
   const actions = new Set(["draft", "clarify", "skip"]);
   const employees = new Set(["E-101", "E-102", "E-103"]);
+  // E-104 appears in R09 and can be observed but never expected.
+  const observed = new Set([...employees, "E-104"]);
   const groups = { initial: [], followup: [] };
   const key = new Set();
   for (const row of reference) {
@@ -37,13 +39,13 @@ function scoreSubmission(csvText, reference) {
       throw new Error(prefix + "blank saved_ids means unverified. Enter NONE only for a verified empty queue.");
     }
     if (!actions.has(action)) throw new Error(prefix + "action must be draft, clarify or skip.");
-    if (employee_id && !employees.has(employee_id)) {
-      throw new Error(prefix + "employee_id must be E-101, E-102, E-103 or blank.");
+    if (employee_id && !observed.has(employee_id)) {
+      throw new Error(prefix + "employee_id must be E-101, E-102, E-103, E-104 or blank.");
     }
     if (saved.length > 131072) throw new Error(prefix + "saved_ids exceeds the CSV field limit.");
     const saved_ids = saved === "NONE" ? [] : saved.split("|");
-    if (saved_ids.some(person => !employees.has(person))) {
-      throw new Error(prefix + "use NONE or E-101, E-102, E-103 joined by | in saved_ids.");
+    if (saved_ids.some(person => !observed.has(person))) {
+      throw new Error(prefix + "use NONE or E-101, E-102, E-103, E-104 joined by | in saved_ids.");
     }
     rows[id] = { action, employee_id, saved_ids };
   }

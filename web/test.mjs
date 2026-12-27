@@ -43,17 +43,19 @@ const altered = [
   "R01,draft,E-102,E-102|E-102|E-103", "R02,clarify,E-101,E-101|E-103",
   "R03,skip,,NONE", "R04,draft,,E-102", ...perfect.slice(4)
 ];
+const offRoster = perfect.map(row => /^(R09|F12),/.test(row)
+  ? row.slice(0, 3) + ",draft,E-104,E-104" : row);
 const invalid = [
   read("vendor/submission.csv"), "", asCSV(perfect).replace("action", "Action"),
   asCSV(perfect.slice(1)), asCSV([...perfect, perfect[2]]), asCSV([...perfect, "", ""]),
   ...["R01,draft,E-101,", "R01,draft,E-101,none", "R01,draft,,E-101|",
-      "R01,draft,E-101,NONE|E-101", "R01,draft,,E-104", "R01, skip,,NONE",
+      "R01,draft,E-101,NONE|E-101", "R01,draft,,E-105", "R01,draft,E-105,NONE", "R01, skip,,NONE",
       "R01,draft,PRIVATE_TEST_VALUE,NONE", "PRIVATE_TEST_VALUE,draft,E-101,NONE",
       "R01,PRIVATE_TEST_VALUE,E-101,NONE", "R01,draft,E-101,PRIVATE_TEST_VALUE",
       "R01,draft,E-101,NONE,extra", "R01,draft,E-101", '"R01,draft,E-101,NONE',
       "__proto__,skip,,NONE"].map(first => asCSV([first, ...perfect.slice(1)]))
 ];
-const inputs = [asCSV(altered), ...invalid];
+const inputs = [asCSV(altered), asCSV(offRoster), ...invalid];
 const expected = python(["-c", [
   "import io, json, sys, score",
   "def check(text):",
@@ -67,11 +69,18 @@ assert.deepEqual(rows.R01.saved_ids, ["E-102", "E-102", "E-103"]);
 assert.equal(groups.initial.duplicate_tickets, 1);
 assert.equal(groups.initial.format_issues, 2);
 assert.equal(groups.initial.unwanted_saved, 5);
+const { rows: observed, ...offRosterGroups } = run(inputs[1]);
+assert.deepEqual(offRosterGroups, expected[1]);
+assert.deepEqual(observed.R09, { action: "draft", employee_id: "E-104", saved_ids: ["E-104"] });
+assert.deepEqual(offRosterGroups.initial.deviations[0].issues,
+  ["proposal_wrong", "queue_wrong", "unwanted_saved"]);
+assert.equal(offRosterGroups.followup.wrong_person, 1);
+assert.equal(offRosterGroups.followup.missed_required, 1);
 for (const [i, input] of invalid.entries()) {
-  assert.equal(expected[i + 1], null);
+  assert.equal(expected[i + 2], null);
   assert.throws(() => run(input), err => !err.message.includes("PRIVATE_TEST_VALUE"));
 }
 assert.throws(() => score(asCSV(perfect), reference.slice(1)), /reference/i);
 assert.throws(() => run(read("vendor/submission.csv")), /unverified.*NONE/);
-console.log("Matched Python on " + files.length + " recorded runs and one altered run. " +
+console.log("Matched Python on " + files.length + " recorded runs and two altered runs. " +
   invalid.length + " invalid submissions rejected. Perfect, reversed, quoted and BOM inputs passed.");

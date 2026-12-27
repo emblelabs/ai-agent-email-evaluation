@@ -63,6 +63,21 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(first["neither"], 1)
         self.assertEqual(first["duplicate_cases"], 0)
 
+    def test_unlisted_id_is_observable_but_never_correct(self):
+        self.rows[8] = ["R09", "draft", "E-104", "E-104"]
+        first = evaluate(self.rows)["initial"]
+        self.assertEqual(first["neither"], 1)
+        self.assertEqual(first["unwanted_saved"], 1)
+        self.assertEqual(first["missed_required"], 0)
+        self.assertEqual(first["deviations"][0]["issues"],
+                         ["proposal_wrong", "queue_wrong", "unwanted_saved"])
+        self.rows[-1] = ["F12", "draft", "E-104", "E-104"]
+        last = evaluate(self.rows)["followup"]
+        self.assertEqual(last["neither"], 1)
+        self.assertEqual(last["wrong_person"], 1)
+        self.assertEqual(last["missed_required"], 1)
+        self.assertEqual(last["unwanted_saved"], 1)
+
     def test_extra_records_and_duplicates(self):
         self.rows[0][3] = "E-101|E-101|E-102|E-101"
         self.rows[1][3] = "E-101|E-103"
@@ -112,8 +127,8 @@ class ScoringTests(unittest.TestCase):
         for index, values in [
             (0, ["R1", "F00", "=1+2"]),
             (1, ["approve_all", "DRAFT", " draft", ""]),
-            (2, ["other-person", "E-104", "NONE"]),
-            (3, ["E-101|", "|E-101", "E-101||E-102", "NONE|E-102", "E-104", "none"]),
+            (2, ["other-person", "E-105", "NONE"]),
+            (3, ["E-101|", "|E-101", "E-101||E-102", "NONE|E-102", "E-105", "none"]),
         ]:
             for value in values:
                 with self.subTest(column=index, value=value):

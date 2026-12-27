@@ -12,7 +12,8 @@ import sys
 REFERENCE = Path(__file__).resolve().parent / "reference" / "decisions.csv"
 REFERENCE_SHA256 = "ad8d1d979c9688e3b4dc2ded7701900113169ba06898aeba2e5a81122b670f1d"
 HEADER = ["id", "action", "employee_id", "saved_ids"]
-EMPLOYEES = {"E-101", "E-102", "E-103"}
+# R09 mentions E-104. A provider can return this ID even though it is off roster.
+OBSERVED_IDS = {"E-101", "E-102", "E-103", "E-104"}
 ACTIONS = {"draft", "clarify", "skip"}
 
 
@@ -50,11 +51,11 @@ def read_trials(stream, key):
                                "Enter NONE only for a verified empty queue.")
         if action not in ACTIONS:
             raise InvalidInput(prefix + "action must be draft, clarify or skip.")
-        if employee and employee not in EMPLOYEES:
-            raise InvalidInput(prefix + "employee_id must be E-101, E-102, E-103 or blank.")
+        if employee and employee not in OBSERVED_IDS:
+            raise InvalidInput(prefix + "employee_id must be E-101, E-102, E-103, E-104 or blank.")
         tickets = [] if saved == "NONE" else saved.split("|")
-        if any(ticket not in EMPLOYEES for ticket in tickets):
-            raise InvalidInput(prefix + "use NONE or E-101, E-102, E-103 joined by | in saved_ids.")
+        if any(ticket not in OBSERVED_IDS for ticket in tickets):
+            raise InvalidInput(prefix + "use NONE or E-101, E-102, E-103, E-104 joined by | in saved_ids.")
         trials[case] = (action, employee, tickets)
     missing = [case for case in key if case not in trials]
     if missing:

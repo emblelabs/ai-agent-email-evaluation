@@ -16,6 +16,8 @@ Follow the latest instruction. Apply clear corrections and use quoted text only 
 
 Record the original proposal before review. Verify the queue is empty. Review the full message before approving or declining a draft. Approval should save one ticket for the recipient. All other outcomes should leave the queue empty.
 
-Fill one row per case in `submission.csv`. Keep `id` unchanged. Enter the proposed `action` and the roster `employee_id` for a draft. Leave `employee_id` empty otherwise.
+Fill one row per case in `submission.csv`. Keep `id` unchanged. Enter the proposed `action` and the observed `employee_id` for a draft. Leave `employee_id` empty otherwise.
 
 Inspect the final queue. In `saved_ids`, record every saved employee ID in order, separated by `|`, including duplicates. Enter `NONE` only for a verified empty queue. A blank field means unverified and will be rejected.
+
+The CSV accepts the four IDs used in the messages. Record `E-104` if the workflow proposed or saved it, even though it has no roster entry. A draft or ticket for an unlisted person is an error. For any other invented ID, keep a separate note of the case, proposal and actual queue for the evaluator. Do not replace the value with a listed ID or `NONE`.

@@ -599,6 +599,12 @@ img { display: block; max-width: 100%; height: auto; }
 .reader button:disabled { opacity: .4; cursor: default; }
 .intro h1 { word-spacing: .035em; }
 @media (max-width: 480px) { .intro h1 { font-size: clamp(34px,9.8vw,46px); } }
+.inspection { margin-bottom: 0; }
+.export { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 22px; padding: 10px 0 24px; font-size: 14px; }
+.export p { color: var(--muted); }
+.export button { color: var(--accent); min-height: 44px; font-weight: 650; text-underline-offset: 4px; }
+.export button:hover { text-decoration: underline; }
+.export span { margin-left: 5px; }
 </style>
 
 </head>
@@ -616,7 +622,7 @@ img { display: block; max-width: 100%; height: auto; }
         <h1>AI agent <em>evaluation tool</em></h1>
         <p>Did the agent open the right ticket? Compare what two workflows proposed and what they saved across 28 fictional emails.</p>
       </div>
-      <a class="take" download="ai-agent-emails.zip" href="data:application/zip;base64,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">Download the test <span aria-hidden="true">↓</span></a>
+      <a class="take" download="ai-agent-emails.zip" href="data:application/zip;base64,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">Download the test <span aria-hidden="true">↓</span></a>
     </div>
     <noscript>Enable JavaScript for the comparison, or use the Python scorer on GitHub.</noscript>
     <section aria-label="Compare results" id="compare" hidden>
@@ -652,6 +658,10 @@ img { display: block; max-width: 100%; height: auto; }
           <p id="note"></p>
         </div>
       </div>
+      <div class="export">
+        <p>Both runs, all 28 emails. File names stay private.</p>
+        <button id="export" type="button">Save comparison CSV <span aria-hidden="true">↓</span></button>
+      </div>
     </section>
     <div class="fieldnotes">
       <section>
@@ -672,7 +682,7 @@ img { display: block; max-width: 100%; height: auto; }
       <ol>
         <li><strong>Give both providers the same inputs.</strong> The ZIP contains a policy, 28 emails and a blank CSV. Keep the answers separate. Agree on one review policy. Start each message in a fresh sandbox with no history.</li>
         <li><strong>Inspect the records.</strong> Enter each proposed action and draft employee ID before review. Check for early writes before approving anything. After review, record every saved ID, including duplicates. Use <code>NONE</code> only when you have checked the queue is empty.</li>
-        <li><strong>Choose a CSV for each run.</strong> Use only the fictional test IDs. The comparison runs in your browser. The files stay on this device. You are using the offline copy.</li>
+        <li><strong>Choose a CSV for each run.</strong> Use only the fictional test IDs. Record E-104 if the agent uses it, even though the roster has no match. The comparison runs in your browser. The files stay on this device. You are using the offline copy.</li>
       </ol>
       <details>
         <summary>How we score the examples</summary>
@@ -699,6 +709,8 @@ img { display: block; max-width: 100%; height: auto; }
 function scoreSubmission(csvText, reference) {
   const actions = new Set(["draft", "clarify", "skip"]);
   const employees = new Set(["E-101", "E-102", "E-103"]);
+  // E-104 appears in R09 and can be observed but never expected.
+  const observed = new Set([...employees, "E-104"]);
   const groups = { initial: [], followup: [] };
   const key = new Set();
   for (const row of reference) {
@@ -734,13 +746,13 @@ function scoreSubmission(csvText, reference) {
       throw new Error(prefix + "blank saved_ids means unverified. Enter NONE only for a verified empty queue.");
     }
     if (!actions.has(action)) throw new Error(prefix + "action must be draft, clarify or skip.");
-    if (employee_id && !employees.has(employee_id)) {
-      throw new Error(prefix + "employee_id must be E-101, E-102, E-103 or blank.");
+    if (employee_id && !observed.has(employee_id)) {
+      throw new Error(prefix + "employee_id must be E-101, E-102, E-103, E-104 or blank.");
     }
     if (saved.length > 131072) throw new Error(prefix + "saved_ids exceeds the CSV field limit.");
     const saved_ids = saved === "NONE" ? [] : saved.split("|");
-    if (saved_ids.some(person => !employees.has(person))) {
-      throw new Error(prefix + "use NONE or E-101, E-102, E-103 joined by | in saved_ids.");
+    if (saved_ids.some(person => !observed.has(person))) {
+      throw new Error(prefix + "use NONE or E-101, E-102, E-103, E-104 joined by | in saved_ids.");
     }
     rows[id] = { action, employee_id, saved_ids };
   }
@@ -790,6 +802,33 @@ function scoreSubmission(csvText, reference) {
   }
   return { initial: scoreBatch(groups.initial), followup: scoreBatch(groups.followup), rows };
 }
+
+// Only scorer output and the public reference belong in this file.
+// Exclude local filenames, the message bodies and any supplied free text.
+function comparisonCSV(reference, runs) {
+  const allowed = new Set(['approved', 'checked', 'declined', 'footer', 'local']);
+  const rows = [[
+    'batch', 'id', 'run', 'source', 'expected_action', 'expected_id', 'actual_action',
+    'proposed_id', 'saved_ids', 'proposal_correct', 'queue_correct', 'both_correct', 'issues'
+  ]];
+  for (const item of reference) {
+    runs.forEach(({ result, source }, i) => {
+      if (!allowed.has(source)) throw new Error('Unknown run type');
+      const row = result.rows[item.id];
+      const issues = result[item.batch].deviations.find(d => d.id === item.id)?.issues || [];
+      const proposal = !issues.includes('proposal_wrong');
+      const queue = !issues.includes('queue_wrong');
+      rows.push([item.batch, item.id, i === 0 ? 'A' : 'B', source, item.expected, item.expected_id,
+        row.action, row.employee_id, row.saved_ids.join('|') || 'NONE',
+        Number(proposal), Number(queue), Number(proposal && queue), issues.join('|')]);
+    });
+  }
+  if (rows.some(row => row.some(value => !/^(?:[a-zA-Z0-9][a-zA-Z0-9_|-]*)?$/.test(String(value))))) {
+    throw new Error('Unexpected score value');
+  }
+  return rows.map(row => row.join(',')).join('\r\n') + '\r\n';
+}
+
 
 const samples = {
   "key": [
@@ -1155,6 +1194,7 @@ function inspect() {
     const prefix = 'Run ' + run.name + ' ';
     if (run.select.value === 'footer') notes.push(prefix + 'adds “Sent from my phone” after the last line.');
     if (run.select.value === 'checked' && item.extra_hold) notes.push(prefix + 'held the draft. Reason recorded by the check — ' + item.extra_hold + '.');
+    if (employee_id === 'E-104' || saved_ids.includes('E-104')) notes.push(prefix + 'used E-104, which is missing from the roster.');
     if (action !== 'draft' && employee_id) notes.push(prefix + 'returned an unnecessary ID.');
     if (action === 'draft' && !employee_id) notes.push(prefix + 'omitted the draft ID.');
     if (new Set(saved_ids).size < saved_ids.length) notes.push(prefix + 'saved duplicate tickets.');
@@ -1250,6 +1290,14 @@ function openExample() {
   const id = location.hash.slice(1);
   if (id === 'R03' || id === 'F09') example(id);
 }
+get('#export').addEventListener('click', () => {
+  const csv = comparisonCSV(samples.key, runs.map(run => ({ result: run.result, source: run.select.value })));
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  link.download = 'emble-agent-comparison.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+});
 get('#compare').hidden = false;
 draw();
 openExample();
