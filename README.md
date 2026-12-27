@@ -49,6 +49,23 @@ The proposal must match the expected action and, for drafts, the recipient. The 
 
 These results describe one small model, scripted approvals and a deliberately difficult sample. They do not measure real inbox accuracy, human review quality or the performance of any supplier.
 
+## Who built the workflow?
+
+A team can score well on this test and still leave an important question open. Who will connect the agent to your ticket system and handle failures once staff start using it?
+
+Ask for one comparable deployment. Use the [enterprise provider worksheet](https://github.com/emblelabs/.github/blob/main/buyer-review/README.md) to record who implemented the workflow, who used it, what went live and what the customer measured.
+
+Here is how we would record this example for **Emble Labs**.
+
+| Question | What you can verify |
+| --- | --- |
+| Who built it? | Emble Labs ran the [LangGraph experiment](experiment/run.py) and built the [scorer](score.py). |
+| What did it run on? | A fictional inbox and a local test queue. No client deployment is documented here. |
+| What changed? | Extra checks cut unwanted tickets from three to one on the 12 follow-ups. They also increased missed tickets from one to three. |
+| What remains unknown? | Customer outcomes, including time saved and errors after launch. |
+
+For a pilot, ask each builder to replay F12 in a test system you control. Who sees the missing ticket, and how will they recover it without creating a duplicate?
+
 ## Score locally with Python
 
 From the repository root, use Python 3.10 or later. The scorer needs only the standard library. Replace the example path with a completed CSV to score a provider.
