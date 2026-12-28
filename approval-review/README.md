@@ -13,6 +13,8 @@ Emble Labs compared two rules on 12 fictional emails. Basic approval saved every
 
 A demo limited to E-101 would show three perfect results for the extra checks. We grouped prompts after the experiment. The messages differ, so the split cannot establish an effect of employee ID.
 
+[Check both runs before release](../regression/README.md). A change can improve the overall score while breaking F04 and F09.
+
 ## What would the reviewer need to see?
 
 * **F08** said the pass already worked. The sender needed a new link to the parking map. The extra check correctly kept the queue empty.
