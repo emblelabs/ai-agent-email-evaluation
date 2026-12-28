@@ -4,7 +4,7 @@
 
 Mira found her building pass. Her manager had already approved a replacement. When the approval reached the ticket system a second time, **one workflow reopened the cancelled order**. A second copy of Mira’s cancellation hid the mistake.
 
-Emble Labs tested three ways to handle that sequence in SQLite. The events are fictional. You can [read the notebook](withdrawal.ipynb), [inspect all 48 saved states](trace.csv) or [run the exercise with a supplier](supplier.md).
+Emble Labs tested three ways to handle that sequence in SQLite. The events are fictional. [Step through the three rules in your browser](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral#withdrawal), [read the notebook](withdrawal.ipynb), [inspect all 48 saved states](trace.csv) or [run the exercise with a supplier](supplier.md).
 
 ## Pause the demo before the last message
 

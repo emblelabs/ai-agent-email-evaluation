@@ -8,7 +8,7 @@ Use these 28 fictional emails to check **what an agent proposed** and **what it 
 
 [Open the Emble Labs comparison tool](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral) · [Download the provider packet](https://github.com/emblelabs/ai-agent-email-evaluation/releases/latest/download/vendor.zip) · [Download the offline tool](https://github.com/emblelabs/ai-agent-email-evaluation/releases/latest/download/comparison.html) · [Inspect the policy](vendor/POLICY.md)
 
-**What if someone withdraws an approved request?** Two queues ended with the same ticket open. One workflow briefly recreated a cancelled replacement. [Replay the retry](withdrawal/README.md) or [bring the observation sheet to a supplier demo](withdrawal/supplier.md).
+**What if someone withdraws an approved request?** Two queues ended with the same ticket open. One workflow briefly recreated a cancelled replacement. [Replay the cancellation in your browser](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral#withdrawal), [inspect the records](withdrawal/README.md) or [bring the observation sheet to a supplier demo](withdrawal/supplier.md).
 
 ## Run a demo
 
