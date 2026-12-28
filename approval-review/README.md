@@ -22,6 +22,10 @@ Both holds read `no explicit new building pass request detected`. Across all 12 
 
 **Try this with a supplier.** Put the latest instruction beside the quoted history. Ask the reviewer to decide before seeing the answer key. Then inspect the saved ticket and ask who would notice a missing order. Bring a fresh fictional pair to the [Emble Labs workflow review](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#provider-brief).
 
+## Could the agent undo an approval?
+
+Mira found the pass she thought she had lost. In F05, both queues correctly stayed empty. Neither contained an earlier order to cancel. In a [separate replay with an approved replacement](../withdrawal/README.md), an old approval arrived again and recreated a cancelled order. See which step exposed it.
+
 ## Reproduce the comparison
 
 Each message started with an empty queue. A match means one ticket for the right recipient when required, otherwise none. An empty queue alone cannot show whether the agent asked a necessary question.
