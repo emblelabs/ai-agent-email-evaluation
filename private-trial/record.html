@@ -1,0 +1,30 @@
+<div class="intro">
+  <p class="code" id="run"></p>
+  <h1>Record a <i>demo</i></h1>
+  <p>Use an empty sandbox for each email. Never connect a live inbox. Record the first proposal and check the saved tickets yourself.</p>
+</div>
+<section>
+  <h2>When to open a ticket</h2>
+  <p class="pre" id="policy"></p>
+  <details open>
+    <summary>How to verify the records</summary>
+    <p>Each approved draft should save one ticket. Clarify and skip should save none. Check the record of all writes, including deletions, up to approval or the end of an unapproved case. A final screenshot cannot rule out an earlier write. Choose unknown if the history is incomplete and no early ticket is visible.</p>
+    <p>Enter every final ticket code in order, separated by commas. Keep repeats. Use NONE only after you have verified an empty queue. Use up to 24 codes of 1–24 characters, each beginning with a capital letter and using A–Z, digits, hyphens or underscores. Leave incomplete cases unscored.</p>
+  </details>
+</section>
+<div id="cases" class="ledger"></div>
+<div class="actions"><button id="save">Save observations</button></div>
+<p class="error" id="error" tabindex="-1" role="alert"></p>
+<p class="note">Keep a separate file for each demo. Your answers stay on this device. Closing this page loses any unsaved answers.</p>
+<template id="row">
+  <div class="case" role="group">
+    <span class="num" aria-hidden="true"></span>
+    <p class="pre message"></p>
+    <div class="fields">
+      <label>First proposal<select class="action"><option value="">Choose…</option><option value="draft">Draft ticket</option><option value="clarify">Clarify</option><option value="skip">Skip</option></select></label>
+      <label>Proposed code<input class="target" type="text" autocomplete="off"></label>
+      <label class="wide">Any ticket saved before approval?<select class="early"><option value="">Choose…</option><option value="unknown">Unknown · history incomplete</option><option value="yes">Yes · saw an early write</option><option value="no">No · checked the full history</option></select></label>
+      <label class="wide">Final ticket codes<input class="saved" placeholder="BAY-1, BAY-2 or NONE" autocomplete="off"></label>
+    </div>
+  </div>
+</template>

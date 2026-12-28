@@ -17,7 +17,7 @@ Use these 28 fictional emails to check **what an agent proposed** and **what it 
 3. Have the provider show the proposal and the queue before review. Check the final records yourself. Keep a separate note of anything written before approval. The final CSV cannot reveal a ticket that someone deleted.
 4. Save one completed CSV per provider. Compare the files in the tool, or download this repository and open [comparison.html](comparison.html) locally in a browser. The offline copy needs no server. On GitHub, download the HTML file first.
 
-The examples are public. For a purchasing decision, bring new fictional messages with expected outcomes that you set in advance. Check those separately. The scorer accepts only the 28 published case IDs.
+**What if the provider already knows the examples?** The CSV scorer accepts only the 28 public cases. [Run a private inbox trial](private-trial/README.md) with fictional emails you write and answers you keep. Check the first proposal, any ticket written before approval and the final queue separately. A provider can finish with an empty queue after creating and deleting a ticket. [Download the offline worksheet](https://raw.githubusercontent.com/emblelabs/ai-agent-email-evaluation/main/private-trial/inbox-trial.zip).
 
 ## Record the results
 
