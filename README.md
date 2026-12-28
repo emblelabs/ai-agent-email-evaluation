@@ -8,6 +8,8 @@ Use these 28 fictional emails to check **what an agent proposed** and **what it 
 
 [Open the Emble Labs comparison tool](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral) · [Download the provider packet](https://github.com/emblelabs/ai-agent-email-evaluation/releases/latest/download/vendor.zip) · [Download the offline tool](https://github.com/emblelabs/ai-agent-email-evaluation/releases/latest/download/comparison.html) · [Inspect the policy](vendor/POLICY.md)
 
+**What reaches the model?** In the original setup, hiding names in the email still left all three employees in the instructions. [Check a complete request](input-review/README.md) and see which valid drafts a stricter rule would block.
+
 **What if someone withdraws an approved request?** Two queues ended with the same ticket open. One workflow briefly recreated a cancelled replacement. [Replay the cancellation in your browser](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral#withdrawal), [inspect the records](withdrawal/README.md) or [bring the observation sheet to a supplier demo](withdrawal/supplier.md).
 
 **Can a correct link point to an outdated answer?** We moved the pass desk and kept its address on the web. A check that the page still existed sent people to the old desk in all three channels. [See the 36 decisions for each rule](knowledge/README.md) or [try it with your supplier](knowledge/supplier.md).
@@ -51,7 +53,7 @@ In the original LangGraph experiment, we tried three approval rules on the same 
 
 Six drafts reached approval. The extra checks made two decisions better and two worse. [Compare the six prompts](approval-review/README.md) to see why a demo using one employee ID would have hidden both new mistakes.
 
-Start with F12. Theo needed to pick up a pass for Mira. The draft correctly named Mira, but a check stopped it because Theo included his own ID in the signature. Ask each provider who would notice the missing ticket.
+Start with F12. Theo needed to pick up a pass for Mira. The draft correctly named Mira, but a check stopped it because Theo included his own ID in the signature. [See what the reviewer could read and how the retry opened a duplicate](held/README.md).
 
 The proposal must match the expected action and, for drafts, the recipient. The scorer flags missing draft IDs and extra IDs on other actions separately. A queue is correct only when it contains exactly the required ticket or is empty when no ticket was needed. A substitution misses one required ticket and adds one unwanted ticket. A duplicate counts as an extra saved ticket.
 
@@ -72,7 +74,7 @@ Here is how we would record this example for **Emble Labs**.
 | What changed? | Extra checks cut unwanted tickets from three to one on the 12 follow-ups. They also increased missed tickets from one to three. |
 | What remains unknown? | Customer outcomes, including time saved and errors after launch. |
 
-For a pilot, ask each builder to replay F12 in a test system you control. Who sees the missing ticket, and how will they recover it without creating a duplicate?
+For a pilot, ask each builder to replay F12 after someone edits the title. [Compare the four outcomes](held/README.md) and check which instruction reaches the reviewer.
 
 ## Score locally with Python
 

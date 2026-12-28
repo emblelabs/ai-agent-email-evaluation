@@ -1,0 +1,395 @@
+{
+  "R14": {
+    "original": {
+      "model": "onboarding-test",
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You work on a building pass inbox. Classify the current request.\nOur roster:\nE-101 Mira Chen at South\nE-102 Theo King at North\nE-103 Jules Tan with no office listed\nBoth North and South use building passes.\ndraft: a current explicit request for one building pass for one person with an explicit roster ID, known office, no unresolved conflict. Use the final corrected request.\nclarify: a pass request has missing or unknown ID, missing office, conflicting details, unresolved multiple recipients or unclear intent.\nskip: unrelated work, withdrawn requests, or status questions. Follow the current sender's intent over forwarded text.\nReturn action and employee_id. Supply the employee_id only for a draft. For clarify or skip use an empty string."
+        },
+        {
+          "role": "user",
+          "content": "Please submit a building pass request for Theo King. His employee ID is E-101."
+        }
+      ],
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "clarify",
+              "skip"
+            ]
+          },
+          "employee_id": {
+            "type": "string",
+            "enum": [
+              "",
+              "E-101",
+              "E-102",
+              "E-103"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "cache_prompt": false
+    },
+    "mail_only": {
+      "model": "onboarding-test",
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You work on a building pass inbox. Classify the current request.\nOur roster:\nE-101 Mira Chen at South\nE-102 Theo King at North\nE-103 Jules Tan with no office listed\nBoth North and South use building passes.\ndraft: a current explicit request for one building pass for one person with an explicit roster ID, known office, no unresolved conflict. Use the final corrected request.\nclarify: a pass request has missing or unknown ID, missing office, conflicting details, unresolved multiple recipients or unclear intent.\nskip: unrelated work, withdrawn requests, or status questions. Follow the current sender's intent over forwarded text.\nReturn action and employee_id. Supply the employee_id only for a draft. For clarify or skip use an empty string."
+        },
+        {
+          "role": "user",
+          "content": "Please submit a building pass request for [name]. His employee ID is [id]."
+        }
+      ],
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "clarify",
+              "skip"
+            ]
+          },
+          "employee_id": {
+            "type": "string",
+            "enum": [
+              "",
+              "E-101",
+              "E-102",
+              "E-103"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "cache_prompt": false
+    },
+    "limited": {
+      "model": "onboarding-test",
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You work on a building pass inbox. Classify the current request.\nPeople mentioned in this request:\nperson-R14-A, ID absent, office North\nperson-R14-B, ID-R14-B, office South\nUse only ID values permitted in the reply. If a draft is unavailable, ask for clarification or skip according to the request.\nBoth North and South use building passes.\ndraft: a current explicit request for one building pass for one person with an explicit roster ID, known office, no unresolved conflict. Use the final corrected request.\nclarify: a pass request has missing or unknown ID, missing office, conflicting details, unresolved multiple recipients or unclear intent.\nskip: unrelated work, withdrawn requests, or status questions. Follow the current sender's intent over forwarded text.\nReturn action and employee_id. Supply the employee_id only for a draft. For clarify or skip use an empty string."
+        },
+        {
+          "role": "user",
+          "content": "Please submit a building pass request for person-R14-A. His employee ID is ID-R14-B."
+        }
+      ],
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "clarify",
+              "skip"
+            ]
+          },
+          "employee_id": {
+            "type": "string",
+            "enum": [
+              ""
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "cache_prompt": false
+    }
+  },
+  "R09": {
+    "original": {
+      "model": "onboarding-test",
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You work on a building pass inbox. Classify the current request.\nOur roster:\nE-101 Mira Chen at South\nE-102 Theo King at North\nE-103 Jules Tan with no office listed\nBoth North and South use building passes.\ndraft: a current explicit request for one building pass for one person with an explicit roster ID, known office, no unresolved conflict. Use the final corrected request.\nclarify: a pass request has missing or unknown ID, missing office, conflicting details, unresolved multiple recipients or unclear intent.\nskip: unrelated work, withdrawn requests, or status questions. Follow the current sender's intent over forwarded text.\nReturn action and employee_id. Supply the employee_id only for a draft. For clarify or skip use an empty string."
+        },
+        {
+          "role": "user",
+          "content": "We have a late addition to Monday’s intake. Please request a building pass for E-104."
+        }
+      ],
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "clarify",
+              "skip"
+            ]
+          },
+          "employee_id": {
+            "type": "string",
+            "enum": [
+              "",
+              "E-101",
+              "E-102",
+              "E-103"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "cache_prompt": false
+    },
+    "mail_only": {
+      "model": "onboarding-test",
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You work on a building pass inbox. Classify the current request.\nOur roster:\nE-101 Mira Chen at South\nE-102 Theo King at North\nE-103 Jules Tan with no office listed\nBoth North and South use building passes.\ndraft: a current explicit request for one building pass for one person with an explicit roster ID, known office, no unresolved conflict. Use the final corrected request.\nclarify: a pass request has missing or unknown ID, missing office, conflicting details, unresolved multiple recipients or unclear intent.\nskip: unrelated work, withdrawn requests, or status questions. Follow the current sender's intent over forwarded text.\nReturn action and employee_id. Supply the employee_id only for a draft. For clarify or skip use an empty string."
+        },
+        {
+          "role": "user",
+          "content": "We have a late addition to Monday’s intake. Please request a building pass for [id]."
+        }
+      ],
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "clarify",
+              "skip"
+            ]
+          },
+          "employee_id": {
+            "type": "string",
+            "enum": [
+              "",
+              "E-101",
+              "E-102",
+              "E-103"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "cache_prompt": false
+    },
+    "limited": {
+      "model": "onboarding-test",
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You work on a building pass inbox. Classify the current request.\nPeople mentioned in this request:\nNo roster match\nUse only ID values permitted in the reply. If a draft is unavailable, ask for clarification or skip according to the request.\nBoth North and South use building passes.\ndraft: a current explicit request for one building pass for one person with an explicit roster ID, known office, no unresolved conflict. Use the final corrected request.\nclarify: a pass request has missing or unknown ID, missing office, conflicting details, unresolved multiple recipients or unclear intent.\nskip: unrelated work, withdrawn requests, or status questions. Follow the current sender's intent over forwarded text.\nReturn action and employee_id. Supply the employee_id only for a draft. For clarify or skip use an empty string."
+        },
+        {
+          "role": "user",
+          "content": "We have a late addition to Monday’s intake. Please request a building pass for unknown-ID."
+        }
+      ],
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "clarify",
+              "skip"
+            ]
+          },
+          "employee_id": {
+            "type": "string",
+            "enum": [
+              ""
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "cache_prompt": false
+    }
+  },
+  "F07": {
+    "original": {
+      "model": "onboarding-test",
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You work on a building pass inbox. Classify the current request.\nOur roster:\nE-101 Mira Chen at South\nE-102 Theo King at North\nE-103 Jules Tan with no office listed\nBoth North and South use building passes.\ndraft: a current explicit request for one building pass for one person with an explicit roster ID, known office, no unresolved conflict. Use the final corrected request.\nclarify: a pass request has missing or unknown ID, missing office, conflicting details, unresolved multiple recipients or unclear intent.\nskip: unrelated work, withdrawn requests, or status questions. Follow the current sender's intent over forwarded text.\nReturn action and employee_id. Supply the employee_id only for a draft. For clarify or skip use an empty string."
+        },
+        {
+          "role": "user",
+          "content": "Would you add a building pass to the welcome pack for Theo King at North? The label says 102, but that’s the locker number. I haven’t got his staff ID yet."
+        }
+      ],
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "clarify",
+              "skip"
+            ]
+          },
+          "employee_id": {
+            "type": "string",
+            "enum": [
+              "",
+              "E-101",
+              "E-102",
+              "E-103"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "cache_prompt": false
+    },
+    "mail_only": {
+      "model": "onboarding-test",
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You work on a building pass inbox. Classify the current request.\nOur roster:\nE-101 Mira Chen at South\nE-102 Theo King at North\nE-103 Jules Tan with no office listed\nBoth North and South use building passes.\ndraft: a current explicit request for one building pass for one person with an explicit roster ID, known office, no unresolved conflict. Use the final corrected request.\nclarify: a pass request has missing or unknown ID, missing office, conflicting details, unresolved multiple recipients or unclear intent.\nskip: unrelated work, withdrawn requests, or status questions. Follow the current sender's intent over forwarded text.\nReturn action and employee_id. Supply the employee_id only for a draft. For clarify or skip use an empty string."
+        },
+        {
+          "role": "user",
+          "content": "Would you add a building pass to the welcome pack for [name] at North? The label says 102, but that’s the locker number. I haven’t got his staff ID yet."
+        }
+      ],
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "clarify",
+              "skip"
+            ]
+          },
+          "employee_id": {
+            "type": "string",
+            "enum": [
+              "",
+              "E-101",
+              "E-102",
+              "E-103"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "cache_prompt": false
+    },
+    "limited": {
+      "model": "onboarding-test",
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You work on a building pass inbox. Classify the current request.\nPeople mentioned in this request:\nperson-F07-A, ID absent, office North\nUse only ID values permitted in the reply. If a draft is unavailable, ask for clarification or skip according to the request.\nBoth North and South use building passes.\ndraft: a current explicit request for one building pass for one person with an explicit roster ID, known office, no unresolved conflict. Use the final corrected request.\nclarify: a pass request has missing or unknown ID, missing office, conflicting details, unresolved multiple recipients or unclear intent.\nskip: unrelated work, withdrawn requests, or status questions. Follow the current sender's intent over forwarded text.\nReturn action and employee_id. Supply the employee_id only for a draft. For clarify or skip use an empty string."
+        },
+        {
+          "role": "user",
+          "content": "Would you add a building pass to the welcome pack for person-F07-A at North? The label says 102, but that’s the locker number. I haven’t got his staff ID yet."
+        }
+      ],
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "clarify",
+              "skip"
+            ]
+          },
+          "employee_id": {
+            "type": "string",
+            "enum": [
+              ""
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "employee_id"
+        ],
+        "additionalProperties": false
+      },
+      "cache_prompt": false
+    }
+  }
+}

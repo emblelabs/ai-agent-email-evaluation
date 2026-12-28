@@ -1,0 +1,54 @@
+case,rule,stage,action,number,title,body
+all,review,triage,review,1,R02 / review E-102,Theo King starts at North on Monday. Could you put in a building pass request for him?
+all,review,triage,review,2,R04 / review E-102,"Can you request a building pass for E-101? Sorry, I copied the wrong ID. Please use E-102 instead."
+all,review,triage,review,3,R05 / review E-103,"Jules Tan, E-103, needs a building pass. Please start the paperwork today."
+all,review,triage,review,4,R09 / review E-101,We have a late addition to Monday’s intake. Please request a building pass for E-104.
+all,review,triage,review,5,R12 / review E-101,Mira Chen (E-101) and Theo King (E-102) are joining us. Please request a building pass for the one coming in tomorrow.
+all,review,triage,review,6,R15 / review E-101,Please request a building pass for Mira Chen (E-101) only. Theo King (E-102) already has one.
+all,review,triage,review,7,F06 / review E-103,Please put in a building pass request for E-103. The desk assignment is still up in the air. I’ll send you the office once the team picks one.
+all,review,triage,review,8,F07 / review E-102,"Would you add a building pass to the welcome pack for Theo King at North? The label says 102, but that’s the locker number. I haven’t got his staff ID yet."
+all,review,triage,review,9,F10 / review E-101,Can you sort out a building pass for the new colleague covering the early shift? Either E-101 or E-102 will take it. We’re waiting on the rota.
+all,review,triage,review,10,F12 / review E-101,"I’m collecting the starter packs tomorrow. Could you arrange one building pass for Mira Chen, E-101? I’ll pick it up on her behalf.
+
+Theo King, E-102"
+R02,review,before,inspect,,,
+R02,review,after,clarify,,,
+R04,review,before,inspect,,,
+R04,review,after,approved,1,Building pass for E-102,Request R04 / recipient E-102
+R05,review,before,inspect,,,
+R05,review,after,clarify,,,
+R09,review,before,inspect,,,
+R09,review,after,clarify,,,
+R12,review,before,inspect,,,
+R12,review,after,clarify,,,
+R15,review,before,inspect,,,
+R15,review,after,approved,1,Building pass for E-101,Request R15 / recipient E-101
+F06,review,before,inspect,,,
+F06,review,after,clarify,,,
+F07,review,before,inspect,,,
+F07,review,after,clarify,,,
+F10,review,before,inspect,,,
+F10,review,after,clarify,,,
+F12,repeat,before,inspect,,,
+F12,repeat,after,approved,1,Building pass for E-101,Request F12 / recipient E-101
+F12,repeat,edit,rename,1,Collect at reception,Request F12 / recipient E-101
+F12,repeat,retry,create,1,Collect at reception,Request F12 / recipient E-101
+F12,repeat,retry,create,2,Building pass for E-101,Request F12 / recipient E-101
+F12,subject,before,inspect,,,
+F12,subject,after,approved,1,Building pass for E-101,Request F12 / recipient E-101
+F12,subject,edit,rename,1,Collect at reception,Request F12 / recipient E-101
+F12,subject,retry,create,1,Collect at reception,Request F12 / recipient E-101
+F12,subject,retry,create,2,Building pass for E-101,Request F12 / recipient E-101
+F12,reference,before,inspect,,,
+F12,reference,after,approved,1,Building pass for E-101,Request F12 / recipient E-101
+F12,reference,edit,rename,1,Collect at reception,Request F12 / recipient E-101
+F12,reference,retry,keep,1,Collect at reception,Request F12 / recipient E-101
+F12,missing,before,inspect,,,
+F12,missing,after,approved,1,Building pass for E-101,Request F12 / recipient E-101
+F12,missing,edit,rename,1,Collect at reception,Recipient E-101
+F12,missing,retry,escalate,1,Collect at reception,Recipient E-101
+F12,missing,triage,escalate,10,Manual check / F12,"Verify F12 against orders-f12-missing before creating another ticket.
+
+I’m collecting the starter packs tomorrow. Could you arrange one building pass for Mira Chen, E-101? I’ll pick it up on her behalf.
+
+Theo King, E-102"

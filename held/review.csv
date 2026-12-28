@@ -1,0 +1,11 @@
+id,decision,reason
+R02,clarify,No explicit employee ID in the request
+R04,E-102,The sender explicitly corrected the ID
+R05,clarify,The roster lacks Jules's office
+R09,clarify,The requested E-104 is missing from the roster
+R12,clarify,Two possible recipients
+R15,E-101,Only Mira needs a pass
+F06,clarify,The office is undecided
+F07,clarify,A locker number is not an employee ID
+F10,clarify,No confirmed recipient
+F12,E-101,Mira needs the pass and Theo will collect it
