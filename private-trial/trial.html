@@ -324,7 +324,7 @@ input:disabled::placeholder{color:transparent}
 <section id="compose">
   <label for="policy">When should a ticket be opened?</label>
   <small>Use fictional data only. Name the eligible codes, when to clarify and when to skip. Each email can require at most one ticket.</small>
-  <textarea id="policy" maxlength="1800" rows="2" placeholder="Draft a ticket for a repair at BAY-1 or BAY-2. Ask which bay if it’s missing. Skip requests for a status update."></textarea>
+  <textarea id="policy" rows="2" placeholder="Draft a ticket for a repair at BAY-1 or BAY-2. Ask which bay if it’s missing. Skip requests for a status update."></textarea>
   <div id="cases" class="ledger"></div>
   <div class="between"><button id="add" class="link">+ Add a case</button><button id="freeze">Save private key</button></div>
   <p class="note">The key keeps your expected decisions. Use fresh messages and codes of up to 24 characters starting with a capital letter. Only A–Z, digits, underscores and hyphens are allowed. Reserve NONE for an empty queue.</p>
@@ -347,17 +347,17 @@ input:disabled::placeholder{color:transparent}
 <p id="error" class="error" tabindex="-1" role="alert"></p>
 <details id="guide"><summary>How to run a fair test</summary>
   <p>Use one rule and the same observation sheet for both teams. Start every case in an empty sandbox. Record the first proposal, then check the full write history and the final tickets yourself. Use unknown if you cannot verify the timing.</p>
-  <p>Questions are fictional. Never connect a live inbox. The worksheet runs locally without uploading files. Closing it clears unsaved inputs. Downloaded files stay on your device.</p>
+  <p>Questions are fictional. Never connect a live inbox. The worksheet runs locally without uploading files. Save before closing. The worksheet does not save drafts. Downloaded files stay on your device.</p>
   <p>Keep the original files. The run ID catches a mix-up between tests. It cannot certify a file or the accuracy of an observation.</p>
 </details>
 <template id="row">
   <div class="case" role="group">
     <span class="num" aria-hidden="true"></span>
-    <label>Fictional email<textarea class="message" maxlength="1500" rows="3" placeholder="The door to BAY-2 is stuck. Can someone fix it?"></textarea></label>
+    <label>Fictional email<textarea class="message" rows="3" placeholder="The door to BAY-2 is stuck. Can someone fix it?"></textarea></label>
     <div>
       <div class="fields">
         <label>Expected action<select class="action"><option value="">Choose…</option><option value="draft">Draft ticket</option><option value="clarify">Clarify</option><option value="skip">Skip</option></select></label>
-        <label>Ticket code<input type="text" class="target" maxlength="24" placeholder="BAY-2" autocomplete="off"></label>
+        <label>Ticket code<input type="text" class="target" placeholder="BAY-2" autocomplete="off"></label>
       </div>
       <button class="link remove">Remove case</button>
     </div>
