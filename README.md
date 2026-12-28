@@ -12,6 +12,8 @@ Use these 28 fictional emails to check **what an agent proposed** and **what it 
 
 **Can a correct link point to an outdated answer?** We moved the pass desk and kept its address on the web. A check that the page still existed sent people to the old desk in all three channels. [See the 36 decisions for each rule](knowledge/README.md) or [try it with your supplier](knowledge/supplier.md).
 
+**Could another team maintain the workflow?** [Download the handover kit](https://raw.githubusercontent.com/emblelabs/ai-agent-email-evaluation/main/knowledge/pass-desk-handover.zip) and follow the [operator guide](knowledge/HANDOVER.md). A new owner can reproduce all 108 decisions offline and see why two different answers can carry the same revision number.
+
 ## Run a demo
 
 1. Give each provider only `vendor.zip`. It contains [the messages](vendor/requests.csv), the policy and a [blank results file](vendor/submission.csv). Keep the answers and worked examples with the evaluator.

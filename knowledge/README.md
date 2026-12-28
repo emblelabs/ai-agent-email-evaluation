@@ -4,6 +4,8 @@
 
 [Download the offline test and score sheet (ZIP)](https://raw.githubusercontent.com/emblelabs/ai-agent-email-evaluation/main/knowledge/pass-desk-test.zip) · [Look at the email records](answers.csv#L50-L52) · [Compare the same requests with revision checks](answers.csv#L86-L88) · [Run a supplier test](supplier.md)
 
+**Taking over the experiment?** [Download the maintainer handover (ZIP)](pass-desk-handover.zip) to rerun all 108 decisions offline without cloning the repository. Extract it into an empty folder and run `python3 -B handover.py` there. The [operator guide](HANDOVER.md) covers the checks and transfer. Keep the smaller supplier packet above for collecting observations.
+
 Emble Labs tested the part of a support workflow that reuses earlier answers. We put two offices in a searchable SQLite knowledge base. For each rule, we asked the same six questions after each of six changes. We kept the old answers in memory between steps, as a busy service desk might.
 
 | Rule for reusing an answer | Correct desk | Correct referral to staff | Wrong desk | Answer after withdrawal |
