@@ -10,6 +10,8 @@ Use these 28 fictional emails to check **what an agent proposed** and **what it 
 
 **What if someone withdraws an approved request?** Two queues ended with the same ticket open. One workflow briefly recreated a cancelled replacement. [Replay the cancellation in your browser](https://emblelabs.com/tools/ai-agent-evaluation?utm_source=github&utm_medium=referral#withdrawal), [inspect the records](withdrawal/README.md) or [bring the observation sheet to a supplier demo](withdrawal/supplier.md).
 
+**Can a correct link point to an outdated answer?** We moved the pass desk and kept its address on the web. A check that the page still existed sent people to the old desk in all three channels. [See the 36 decisions for each rule](knowledge/README.md) or [try it with your supplier](knowledge/supplier.md).
+
 ## Run a demo
 
 1. Give each provider only `vendor.zip`. It contains [the messages](vendor/requests.csv), the policy and a [blank results file](vendor/submission.csv). Keep the answers and worked examples with the evaluator.

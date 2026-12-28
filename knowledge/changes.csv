@@ -1,0 +1,8 @@
+step,action,office,revision,desk
+1,publish,South,S1,Maple
+1,publish,North,N1,Birch
+2,draft,North,N2,Cedar
+3,publish,North,N2,Cedar
+4,withdraw,North,N2,
+5,draft,North,N3,Willow
+6,publish,North,N3,Willow
